@@ -1,358 +1,238 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Ruhul Amin Bokshi - Curriculum Vitae</title>
-    <style>
-        /* General Styles */
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #1a1a1a;
-            color: #fff;
-            margin: 0;
-            padding: 20px;
-            line-height: 1.6;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            margin: 20px 0;
-            color: #ffbc00;
-        }
-
-        h2 {
-            font-size: 1.8rem;
-            margin-bottom: 15px;
-            color: #ff0058;
-        }
-
-        p, li {
-            font-size: 1rem;
-            color: #ddd;
-        }
-
-        /* Card Design */
-        .box {
-            position: relative;
-            width: 100%;
-            max-width: 800px;
-            height: auto;
-            margin: 20px 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: 0.5s;
-            z-index: 1;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border-radius: 8px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-        }
-
-        .box::before {
-            content: ' ';
-            position: absolute;
-            top: 0;
-            left: 50px;
-            width: 50%;
-            height: 100%;
-            background: #fff;
-            border-radius: 8px;
-            transform: skewX(15deg);
-            transition: 0.5s;
-            z-index: -1;
-        }
-
-        .box::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50px;
-            width: 50%;
-            height: 100%;
-            background: #fff;
-            border-radius: 8px;
-            transform: skewX(15deg);
-            transition: 0.5s;
-            filter: blur(30px);
-            z-index: -1;
-        }
-
-        .box:hover::before,
-        .box:hover::after {
-            transform: skewX(0deg) scaleX(1.3);
-        }
-
-        .box::before,
-        .box::after {
-            background: linear-gradient(315deg, #ffbc00, #ff0058);
-        }
-
-        .box span {
-            display: block;
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 5;
-            pointer-events: none;
-        }
-
-        .box span::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 0;
-            height: 0;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            opacity: 0;
-            transition: 0.1s;
-            animation: animate 2s ease-in-out infinite;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-        }
-
-        .box span::before {
-            top: -40px;
-            left: 40px;
-            width: 100px;
-            height: 50px;
-            opacity: 1;
-        }
-
-        .box span::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 200%;
-            height: 100%;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            opacity: 0;
-            transition: 0.5s;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            animation-delay: -1s;
-        }
-
-        .box span::after {
-            bottom: -40px;
-            right: 40px;
-            width: 50px;
-            height: 50px;
-            opacity: 1;
-        }
-
-        .box .content {
-            position: relative;
-            width: 100%;
-            padding: 20px;
-            z-index: 1;
-            color: #fff;
-        }
-
-        .box .content h2 {
-            font-size: 1.8rem;
-            color: #ffbc00;
-            margin-bottom: 10px;
-        }
-
-        .box .content p,
-        .box .content ul {
-            font-size: 1rem;
-            color: #ddd;
-        }
-
-        .box .content ul {
-            list-style-type: none;
-            padding: 0;
-        }
-
-        .box .content li {
-            margin: 10px 0;
-            padding-left: 20px;
-            position: relative;
-        }
-
-        .box .content li::before {
-            content: '▹';
-            position: absolute;
-            left: 0;
-            color: #ff0058;
-        }
-
-        @keyframes animate {
-            0% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-            100% { transform: translateY(0); }
-        }
-
-        /* Navigation Bar Styles */
-        .nav {
-            position: relative;
-            width: 400px;
-            height: 60px;
-            margin-bottom: 20px;
-        }
-
-        .outline {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-        }
-
-        .rect {
-            stroke-dashoffset: 5;
-            stroke-dasharray: 0 0 10 40 10 40;
-            transition: 0.5s;
-            stroke: #fff;
-        }
-
-        .container {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: row;
-            justify-content: space-around;
-            align-items: center;
-            padding: 0.5em;
-        }
-
-        .btn {
-            padding: 0.5em 1.5em;
-            color: #fff;
-            cursor: pointer;
-            transition: 0.1s;
-        }
-
-        .btn:hover {
-            background: #fff3;
-        }
-
-        .btn:nth-child(1):hover ~ svg .rect {
-            stroke-dashoffset: 0;
-            stroke-dasharray: 0 2 8 73.3 8 10.7;
-        }
-
-        .btn:nth-child(2):hover ~ svg .rect {
-            stroke-dashoffset: 0;
-            stroke-dasharray: 0 12.6 9.5 49.3 9.5 31.6;
-        }
-
-        .btn:nth-child(3):hover ~ svg .rect {
-            stroke-dashoffset: 0;
-            stroke-dasharray: 0 24.5 8.5 27.5 8.5 55.5;
-        }
-
-        .btn:nth-child(4):hover ~ svg .rect {
-            stroke-dashoffset: 0;
-            stroke-dasharray: 0 34.7 6.9 10.2 6.9 76;
-        }
-
-        .btn:hover ~ .outline .rect {
-            stroke-dashoffset: 0;
-            stroke-dasharray: 0 0 10 40 10 40;
-            transition: 0.5s !important;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07090b">
+<meta name="description" content="Curriculum Vitae of Ruhul Amin Bokshi — Full-Stack & Systems Developer from Bangladesh. Systems, DNS security, embedded firmware, Python, C++, and graphic design.">
+<link rel="canonical" href="https://ruhul-amin-xxl.github.io/portfolio/cv.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307090b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%232ee6a8'/%3E%3C/svg%3E">
+<title>Ruhul Amin Bokshi — Curriculum Vitae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cv.css">
 </head>
 <body>
-    <!-- Navigation Bar -->
-    <div class="nav">
-        <div class="container">
-            <div class="btn">Home</div>
-            <div class="btn">Contact</div>
-            <div class="btn">About</div>
-            <div class="btn">FAQ</div>
-            <svg class="outline" overflow="visible" width="400" height="60" viewBox="0 0 400 60" xmlns="http://www.w3.org/2000/svg">
-                <rect class="rect" pathLength="100" x="0" y="0" width="400" height="60" fill="transparent" stroke-width="5"></rect>
-            </svg>
-        </div>
+<a class="skip" href="#cv-main">Skip to CV content</a>
+
+<header class="cv-topbar">
+  <div class="wrap cv-nav">
+    <a class="cv-back" href="index.html">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Portfolio
+    </a>
+
+    <nav class="cv-quicklinks" aria-label="CV sections">
+      <a href="#summary">Summary</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+    </nav>
+
+    <div class="cv-actions">
+      <button type="button" class="btn btn-ghost" id="paperToggleBtn" aria-pressed="false">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span id="paperLabel">Paper View</span>
+      </button>
+      <button type="button" class="btn btn-solid" id="printBtn">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print / Save PDF
+      </button>
     </div>
+  </div>
+</header>
 
-    <!-- CV Content -->
-    <h1 class="title">Curriculum Vitae</h1>
-    <h2> > Ruhul Amin Bokshi</h2>
-    <p>Computer Science Enthusiast | Cybersecurity Learner | Graphic Designer</p>
+<main id="cv-main" class="wrap">
+  <article class="cv-sheet">
+    <!-- CV Header -->
+    <header class="cv-header">
+      <div class="cv-identity">
+        <h1>Ruhul Amin Bokshi</h1>
+        <p class="cv-subtitle">Full-Stack &amp; Systems Developer · Cybersecurity &amp; Graphic Design</p>
+        <ul class="cv-contact-grid">
+          <li>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:bokshiruhulamin@gmail.com">bokshiruhulamin@gmail.com</a>
+            <button type="button" id="copyCvEmail" class="mono copy-cv-btn" aria-label="Copy email address">Copy</button>
+            <span class="copy-note" id="cvCopyNote" aria-live="polite"></span>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a class="num-tabular" href="tel:+8801757004032">+880 1757-004032</a>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Kaliakoir, Gazipur, Dhaka, Bangladesh</span>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <a href="https://github.com/ruhul-amin-xxl" target="_blank" rel="noopener">github.com/ruhul-amin-xxl</a>
+          </li>
+        </ul>
+      </div>
+      <img class="cv-portrait" src="assets/profile-pic.png" width="192" height="192" alt="Portrait of Ruhul Amin Bokshi">
+    </header>
 
-    <div class="box">
-        <span></span>
-        <div class="content">
-            <h2>Objective</h2>
-            <p>A highly motivated and detail-oriented individual with a strong passion for computer science, cybersecurity, and graphic design. Eager to contribute my technical skills and creativity in a dynamic environment while continuously learning and growing in the field of technology.</p>
-        </div>
-    </div>
+    <div class="cv-body">
+      <!-- Primary Column -->
+      <div>
+        <section id="summary" class="cv-section">
+          <h2 class="cv-section-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            Profile &amp; Objective
+          </h2>
+          <p class="cv-summary">Detail-oriented full-stack and systems developer from Bangladesh with a daily GNU/Linux workflow and strong grounding in computer science, cybersecurity, and graphic design. Focused on building fast, low-overhead software—from DNS firewalls and 1&nbsp;MB router firmware to clean frontend interfaces and visual assets.</p>
+        </section>
 
-    <div class="box">
-        <span></span>
-        <div class="content">
-            <h2>Contact Information</h2>
-            <p><strong>Email:</strong> bokshiruhulamin@gmail.com</p>
-            <p><strong>Phone:</strong> +8801757004032</p>
-            <p><strong>LinkedIn:</strong> linkedin.com/in/***</p>
-            <p><strong>GitHub:</strong> github.com/ruhul-amin-xxl</p>
-            <p><strong>Location:</strong> Kaliakoir, Gazipur, Dhaka, Bangladesh</p>
-        </div>
-    </div>
+        <section id="projects" class="cv-section">
+          <h2 class="cv-section-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Engineering Projects &amp; Open Source
+          </h2>
 
-    <div class="box">
-        <span></span>
-        <div class="content">
-            <h2>Education</h2>
-            <ul>
-                <li><strong>Secondary School Certificate (SSC) - Science</strong> 2024<br>-</li>
-                <li><strong>Higher Secondary Certificate (HSC) - Science</strong> 2026<br>-</li>
+          <div class="cv-entry">
+            <div class="entry-head">
+              <h3><a class="entry-title-link" href="https://github.com/ruhul-amin-xxl/shielddns" target="_blank" rel="noopener">ShieldDNS — Network DNS Ad-Blocker</a></h3>
+              <span class="entry-meta">Go · DNS :53</span>
+            </div>
+            <p>High-speed DNS sinkhole written in Go protecting whole local networks with hundreds of thousands of auto-updating blocklist rules and zero per-device setup.</p>
+          </div>
+
+          <div class="cv-entry">
+            <div class="entry-head">
+              <h3><a class="entry-title-link" href="https://github.com/ruhul-amin-xxl/customwifi-tenda-f6" target="_blank" rel="noopener">Tenda F6 Custom Router Firmware</a></h3>
+              <span class="entry-meta">Embedded · 1&nbsp;MB Flash</span>
+            </div>
+            <p>Custom firmware engineered for a 1&nbsp;MB SPI flash target—combining a compressed modern Web UI, OLED night mode, and built-in DNS controls.</p>
+          </div>
+
+          <div class="cv-entry">
+            <div class="entry-head">
+              <h3><a class="entry-title-link" href="https://github.com/sqlmapproject/sqlmap/pull/6209" target="_blank" rel="noopener">sqlmap Upstream Contribution (PR #6209)</a></h3>
+              <span class="entry-meta">Open Source · Merged</span>
+            </div>
+            <p>Listed contributor in <span translate="no">sqlmap</span> with merged pull request <span class="num-tabular">#6209</span>, alongside 25+ public GitHub repositories and 4 earned GitHub achievement badges (Pull Shark, Quickdraw, Pair Extraordinaire, Galaxy Brain).</p>
+          </div>
+
+          <div class="cv-entry">
+            <div class="entry-head">
+              <h3>SceneForge, Web Tools &amp; Security Research</h3>
+              <span class="entry-meta">Python · Web · Pentesting</span>
+            </div>
+            <ul class="cv-bullets">
+              <li><strong><a class="entry-title-link" href="https://github.com/ruhul-amin-xxl/sceneforge" target="_blank" rel="noopener">SceneForge</a>:</strong> Explainer-video engine converting structured scripts into animated scenes for daily creators.</li>
+              <li><strong><a class="entry-title-link" href="https://github.com/ruhul-amin-xxl/pexels-video-downloader" target="_blank" rel="noopener">pexels-video-downloader</a> &amp; Frontend Web:</strong> Responsive full-stack and frontend websites, plus streamlined media API tooling.</li>
+              <li><strong><a class="entry-title-link" href="https://github.com/ruhul-amin-xxl/Wifi_Hack" target="_blank" rel="noopener">Wifi_Hack</a> &amp; Security Research:</strong> Exploratory WPS security auditing, troubleshooting, and data recovery research.</li>
+              <li><strong>Graphic Design:</strong> Brand logos and visual assets crafted in Adobe Photoshop and Adobe Illustrator.</li>
             </ul>
-        </div>
-    </div>
+          </div>
+        </section>
+      </div>
 
-    <div class="box">
-        <span></span>
-        <div class="content">
-            <h2>Technical Skills</h2>
-            <ul>
-                <li><strong>Programming Languages:</strong> Python, C++</li>
-                <li><strong>Graphic Design:</strong> Proficient in Adobe Photoshop and Adobe Illustrator</li>
-                <li><strong>Cybersecurity:</strong> Basic knowledge of ethical hacking, troubleshooting, and data recovery</li>
-                <li><strong>Web Development:</strong> Frontend development using HTML and CSS</li>
-                <li><strong>Languages:</strong> Bengali (Native), English (Fluent)</li>
-            </ul>
-        </div>
-    </div>
+      <!-- Secondary Column -->
+      <aside>
+        <section id="skills" class="cv-section">
+          <h2 class="cv-section-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            Technical Skills
+          </h2>
 
-    <div class="box">
-        <span></span>
-        <div class="content">
-            <h2>Projects</h2>
-            <ul>
-                <li><strong>Web Development:</strong> Designed and developed basic frontend websites for educational and experimental purposes.</li>
-                <li><strong>Cybersecurity Research:</strong> Conducted exploratory research on ethical hacking tools and techniques for learning purposes.</li>
-                <li><strong>Graphic Design:</strong> Designed professional logos and visual assets using modern design principles.</li>
-            </ul>
-        </div>
-    </div>
+          <div class="skill-filters" role="group" aria-label="Filter CV skills">
+            <button type="button" class="skill-filter-btn" data-skill-cat="all" aria-pressed="true">All</button>
+            <button type="button" class="skill-filter-btn" data-skill-cat="systems" aria-pressed="false">Systems</button>
+            <button type="button" class="skill-filter-btn" data-skill-cat="code" aria-pressed="false">Languages &amp; Web</button>
+            <button type="button" class="skill-filter-btn" data-skill-cat="design" aria-pressed="false">Design</button>
+          </div>
 
-    <div class="box">
-        <span></span>
-        <div class="content">
-            <h2>Personal Information</h2>
-            <ul>
-                <li><strong>Date of Birth:</strong> 11th September 2006</li>
-                <li><strong>Gender:</strong> Male</li>
-                <li><strong>Nationality:</strong> Bangladeshi</li>
-            </ul>
-        </div>
+          <div class="skill-groups">
+            <div class="skill-group" data-skill-group="systems">
+              <h3>Systems &amp; Cybersecurity</h3>
+              <ul class="skill-tags">
+                <li>GNU/Linux</li>
+                <li>DNS Security</li>
+                <li>Ethical Hacking</li>
+                <li>Router Firmware</li>
+                <li>Data Recovery</li>
+                <li>Troubleshooting</li>
+              </ul>
+            </div>
+
+            <div class="skill-group" data-skill-group="code">
+              <h3>Programming &amp; Web</h3>
+              <ul class="skill-tags">
+                <li>Go</li>
+                <li>Python</li>
+                <li>C++</li>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>APIs</li>
+              </ul>
+            </div>
+
+            <div class="skill-group" data-skill-group="design">
+              <h3>Graphic Design &amp; Media</h3>
+              <ul class="skill-tags">
+                <li>Adobe Photoshop</li>
+                <li>Adobe Illustrator</li>
+                <li>Logo Design</li>
+                <li>Video Engines</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="education" class="cv-section">
+          <h2 class="cv-section-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            Education
+          </h2>
+          <ul class="ledger-list">
+            <li>
+              <span class="ledger-label num-tabular">2026</span>
+              <span class="ledger-val">Higher Secondary Certificate (HSC) — Science</span>
+            </li>
+            <li>
+              <span class="ledger-label num-tabular">2024</span>
+              <span class="ledger-val">Secondary School Certificate (SSC) — Science</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="cv-section">
+          <h2 class="cv-section-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Personal &amp; Languages
+          </h2>
+          <ul class="ledger-list">
+            <li>
+              <span class="ledger-label">Languages</span>
+              <span class="ledger-val">Bengali (Native), English (Fluent)</span>
+            </li>
+            <li>
+              <span class="ledger-label">Age</span>
+              <span class="ledger-val num-tabular">20 years old</span>
+            </li>
+            <li>
+              <span class="ledger-label">Nationality</span>
+              <span class="ledger-val">Bangladeshi</span>
+            </li>
+            <li>
+              <span class="ledger-label">Profiles</span>
+              <span class="ledger-val">
+                <a href="https://github.com/ruhul-amin-xxl" target="_blank" rel="noopener">GitHub</a> ·
+                <a href="https://www.facebook.com/Ruhuillaaah" target="_blank" rel="noopener">Facebook</a>
+              </span>
+            </li>
+          </ul>
+        </section>
+      </aside>
     </div>
+  </article>
+</main>
+
+<script src="script.js"></script>
 </body>
 </html>

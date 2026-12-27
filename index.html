@@ -1,365 +1,597 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title> Ruhul Amin Bokshi - Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="mediaqueries.css" />
-  </head>
-  <body>
-<div class="loader"></div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07090b">
+<meta name="description" content="Ruhul Amin Bokshi — full-stack web and systems developer from Bangladesh. DNS security, GNU/Linux, embedded router firmware, video engines, and open source.">
+<link rel="canonical" href="https://ruhul-amin-xxl.github.io/portfolio/">
+<meta property="og:title" content="Ruhul Amin Bokshi — Full-Stack & Systems Developer">
+<meta property="og:description" content="DNS firewalls, custom 1 MB router firmware, video engines, and open-source security tools built from Bangladesh.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ruhul-amin-xxl.github.io/portfolio/">
+<meta property="og:image" content="https://ruhul-amin-xxl.github.io/portfolio/assets/profile-pic.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ruhul Amin Bokshi — Full-Stack & Systems Developer">
+<meta name="twitter:description" content="DNS firewalls, custom 1 MB router firmware, video engines, and open-source security tools.">
+<meta name="twitter:image" content="https://ruhul-amin-xxl.github.io/portfolio/assets/profile-pic.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307090b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%232ee6a8'/%3E%3C/svg%3E">
+<title>Ruhul Amin Bokshi — Full-Stack &amp; Systems Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to main content</a>
 
-    <nav id="desktop-nav">
-      <div class="logo">Ruhul Amin Bokshi</div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="#top" aria-label="Ruhul Amin Bokshi — home">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span translate="no">Ruhul&nbsp;Bokshi</span>
+    </a>
+
+    <div class="nav-actions">
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#work" data-spy="work">Work</a>
+        <a href="#about" data-spy="about">About</a>
+        <a href="#opensource" data-spy="opensource">Open Source</a>
+        <a href="cv.html">CV</a>
+        <a class="nav-cta" href="#contact" data-spy="contact">Contact</a>
+      </nav>
+
+      <button type="button" class="cmd-trigger cmd-trigger-desktop" id="cmdOpenBtn" aria-label="Open command palette">
+        <span>Commands</span>
+        <kbd>Ctrl+K</kbd>
+      </button>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#opensource">Open Source</a>
+    <a href="cv.html">Curriculum Vitae</a>
+    <a href="#contact">Contact</a>
+    <button type="button" id="mobileCmdBtn">Command Palette (Ctrl+K)</button>
+    <button type="button" id="mobileTermBtn">Open Terminal (ruhul@linux)</button>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- 1. HERO -->
+  <section class="hero" aria-label="Introduction">
+    <canvas id="packets" aria-hidden="true"></canvas>
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <div class="wrap hero-grid">
       <div>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
+        <h1 class="hero-title rise">Ruhul Amin <span class="surname">Bokshi<span class="dot">.</span></span></h1>
+        <p class="hero-role rise d1">Full-stack &amp; systems developer in Bangladesh.<br>I build <strong>fast, secure</strong> software close to the metal.</p>
+        <p class="hero-lede rise d2">DNS firewalls, custom 1&nbsp;MB router firmware, video engines, and open-source security tools — designed, built, and shipped from GNU/Linux.</p>
+
+        <div class="cta-row rise d3">
+          <a class="btn btn-solid" href="#work">
+            Explore Work
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/ruhul-amin-xxl" target="_blank" rel="noopener">
+            GitHub Profile
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <button type="button" class="btn btn-ghost" id="heroTermBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            Terminal
+          </button>
+        </div>
+
+        <ul class="hero-facts rise d4">
+          <li><strong><span translate="no">sqlmap</span></strong> contributor (<span class="num-tabular">#6209</span>)</li>
+          <li><strong class="num-tabular">4</strong> GitHub badges</li>
+          <li><strong><span translate="no">ShieldDNS</span></strong> released</li>
         </ul>
       </div>
-    </nav>
-      <div  class="hamburger-menu">
-        <!-- Updated Hamburger Menu with SVG -->
-        <label class="hamburger">
-          <input type="checkbox" onclick="toggleMenu()" />
-          <svg viewBox="0 0 32 32">
-            <path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"></path>
-            <path class="line" d="M7 16 27 16"></path>
-          </svg>
-        </label>
-        <div class="menu-links">
-          <li><a href="#about" onclick="toggleMenu()">About</a></li>
-          <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
-          <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-          <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-        </div>
+
+      <div class="portrait-frame rise d2">
+        <div class="portrait-orbit" aria-hidden="true"></div>
+        <picture>
+          <source srcset="assets/profile-pic.png" type="image/png">
+          <img src="assets/profile-pic.png" width="720" height="720" decoding="async" fetchpriority="high" alt="Portrait of Ruhul Amin Bokshi">
+        </picture>
+        <p class="portrait-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span translate="no">shielddns</span> — active release
+        </p>
       </div>
-    <section id="profile">
-      <div class="section__pic-container">
-        <img src="./assets/profile-pic.png" alt="Ruhul Amin Bokshi profile picture" />
+    </div>
+  </section>
+
+  <!-- 2. CAPABILITIES INDEX -->
+  <div class="capabilities" aria-label="Core engineering areas">
+    <div class="wrap">
+      <ul class="cap-list">
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          DNS Security
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+          Embedded Firmware
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          Go &amp; GNU/Linux
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          Video Engines
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Full-Stack Web
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. FLAGSHIP: SHIELDDNS LIVE RESOLVER LAB -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <h2>Selected Work</h2>
+        <p>Production tools built from scratch — inspect architectures or test the interactive systems directly.</p>
       </div>
-      <div class="section__text">
-        <p class="section__text__p1">Hello, I'm</p>
-        <h1 class="title">Ruhul Amin Bokshi</h1>
-        <p class="section__text__p2">Frontend Developer</p>
-        <div class="btn-container">
-          <button
-            class="btn btn-color-2"
-            onclick="window.open('./cv.html')"
-          >
-            Here's CV
-          </button>
-          <button class="btn btn-color-1" onclick="location.href='#contact'">
-            Contact Info
-          </button>
-        </div>
-        <div id="socials-container">
-          <img
-            src="./assets/facebook.png"
-            alt="My Facebook profile"
-            class="icon"
-            onclick="location.href='https://www.facebook.com/Ruhuillaaah'"
-          />
-          <img
-            src="./assets/github.png"
-            alt="My Github profile"
-            class="icon"
-            onclick="location.href='https://github.com/ruhul-amin-xxl'"
-          />
-        </div>
-      </div>
-    </section>
-    <section id="about">
-      <h1 class="title">About Me</h1>
-      <p class="section__text__p1">Get To Know More</p>
-      <h1 class="title"><~></h1>
-      <div class="section-container">
-        <div class="about-details-container">
-          <div class="about-containers">
-            <div class="details-container">
-              <img src="./assets/experience.png" alt="Experience icon" class="icon" />
-              <h3>Experience</h3>
-              <p>2+ years <br />Frontend Development</p>
-            </div>
-            <div class="details-container">
-              <img src="./assets/education.png" alt="Education icon" class="icon" />
-              <h3>Education</h3>
-              <p>Secondary School Certificate (SSC)<br />Intermediate (HSC)</p>
-            </div>
-          </div>
-          <div class="text-container">
-            <p>
-              I'm a passionate Frontend Developer with 2+ years of experience building responsive and user-friendly web applications. I specialize in HTML, CSS, JavaScript, and React, and I'm always eager to learn new technologies. My goal is to create seamless digital experiences that make a difference.
-            </p>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#experience'"
-      />
-    </section>
-    <section id="experience">
-      <p class="section__text__p1">Explore My</p>
-      <h1 class="title">Experience</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container">
-            <h2 class="experience-sub-title">Frontend Development</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>HTML</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>CSS</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>SASS</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>JavaScript</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>TypeScript</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Material UI</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-            </div>
-          </div>
-          <div class="details-container">
-            <h2 class="experience-sub-title">Frontend Development</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>PostgreSQL</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Node JS</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Express JS</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Git</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#projects'"
-      />
-    </section>
-    <section id="projects">
-      <p class="section__text__p1">Browse My Recent</p>
-      <h1 class="title">Projects</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-1.png"
-                alt="Project 1"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Project One</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/ruhul-amin-xxl'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/ruhul-amin-xxl'"
-              >
-                Nothing here
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-2.png"
-                alt="Project 2"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Project Two</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/ruhul-amin-xxl'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/ruhul-amin-xxl'"
-              >
-              Nothing here
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-3.png"
-                alt="Project 3"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Project Three</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/ruhul-amin-xxl'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/ruhul-amin-xxl'"
-              >
-               Nothing here
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#contact'"
-      />
-    </section>
-    <section id="contact">
-      <p class="section__text__p1">Get in Touch</p>
-      <h1 class="title">Contact Me</h1>
-      <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-          <img
-            src="./assets/email.png"
-            alt="Email icon"
-            class="icon contact-icon email-icon"
-          />
-          <p><a href="mailto:bokshiruhulamin@gmail.com">bokshiruhulamin@gmail.com</a></p>
-        </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/facebook.png"
-            alt="Facebook icon"
-            class="icon contact-icon"
-          />
-          <p><a href="https://www.facebook.com/Ruhuillaaah">Facebook</a></p>
-        </div>
-      </div>
-    </section>
-    <footer>
-      <nav>
-        <div class="nav-links-container">
-          <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
+
+      <article class="flagship glow-surface reveal" id="shielddnsCard" aria-labelledby="shielddns-heading">
+        <div>
+          <span class="status-badge">
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Flagship Security Release
+          </span>
+          <h3 id="shielddns-heading" translate="no">ShieldDNS</h3>
+          <p class="flagship-desc">A fast DNS ad-blocker written in Go with hundreds of thousands of auto-updating blocklist rules. Guards the entire local network at port <span class="mono">:53</span> — zero per-browser extension setup.</p>
+          <ul class="spec-row">
+            <li>Go</li>
+            <li>Port :53</li>
+            <li>425k+ Rules</li>
+            <li id="shieldStars">Open Source</li>
           </ul>
+          <div class="flagship-actions">
+            <a class="btn btn-solid" href="https://github.com/ruhul-amin-xxl/shielddns" target="_blank" rel="noopener">
+              View Repository
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+            <button type="button" class="btn btn-ghost" data-case="shielddns">Deep Dive</button>
+          </div>
         </div>
-      </nav>
-      <p>Copyright & Ruhul Amin Bokshi 2025. All Rights Reserved.</p>
-    </footer>
-    <script src="script.js"></script>
-  </body>
+
+        <div class="dns-lab" aria-label="Interactive ShieldDNS resolver simulator">
+          <div class="dns-lab-head">
+            <span class="dns-lab-title">
+              <svg class="icon icon-sm icon-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span translate="no">shielddns</span> resolver
+            </span>
+            <div class="dns-switchers">
+              <div class="mode-pills" role="group" aria-label="DNS record type">
+                <button type="button" class="mode-pill" data-rtype="A" aria-pressed="true">A</button>
+                <button type="button" class="mode-pill" data-rtype="AAAA" aria-pressed="false">AAAA</button>
+                <button type="button" class="mode-pill" data-rtype="HTTPS" aria-pressed="false">HTTPS</button>
+              </div>
+              <div class="mode-pills" role="group" aria-label="Filter mode">
+                <button type="button" class="mode-pill" data-dns-mode="strict" aria-pressed="true">Strict</button>
+                <button type="button" class="mode-pill" data-dns-mode="bypass" aria-pressed="false">Bypass</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dns-controls">
+            <form id="dnsForm" class="dns-input-group">
+              <label for="dnsInput" class="sr-only">Domain name to test</label>
+              <input id="dnsInput" class="dns-input" type="text" autocomplete="off" spellcheck="false" placeholder="Test domain (e.g. adobe.com or ads.doubleclick.net)…" value="ads.doubleclick.net">
+              <button type="submit" class="dns-run-btn">Query DNS</button>
+              <button type="button" class="dns-burst-btn" id="dnsBurstBtn">Simulate Burst (10)</button>
+            </form>
+            <div class="dns-presets" aria-label="Sample domains">
+              <button type="button" class="preset-btn" data-domain="ads.doubleclick.net">ads.doubleclick.net</button>
+              <button type="button" class="preset-btn" data-domain="adobe.com">adobe.com</button>
+              <button type="button" class="preset-btn" data-domain="bangladesh.gov.bd">bangladesh.gov.bd</button>
+              <button type="button" class="preset-btn" data-domain="telemetry.mozilla.org">telemetry.mozilla.org</button>
+              <button type="button" class="preset-btn" data-domain="github.com">github.com</button>
+            </div>
+          </div>
+
+          <div class="dns-sparkline-bar">
+            <span>Last 16 lookups (click any query row to inspect packet)</span>
+            <svg id="dnsSparkline" width="144" height="24" viewBox="0 0 144 24" aria-label="Lookup latency sparkline"></svg>
+          </div>
+
+          <div id="dnsLog" class="dns-log" aria-live="polite"></div>
+
+          <dl class="dns-stats">
+            <div class="dns-stat">
+              <dt>Total Queries</dt>
+              <dd class="num-tabular" id="statTotal">0</dd>
+            </div>
+            <div class="dns-stat">
+              <dt>Blocked</dt>
+              <dd class="num-tabular" id="statBlocked">0</dd>
+            </div>
+            <div class="dns-stat">
+              <dt>Block Rate</dt>
+              <dd class="num-tabular" id="statRate">0%</dd>
+            </div>
+            <div class="dns-stat">
+              <dt>Avg Lookup</dt>
+              <dd class="num-tabular" id="statLatency">0.0 ms</dd>
+            </div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- 4. FILTERABLE ENGINEERING SYSTEMS -->
+      <div class="work-toolbar">
+        <div class="work-toolbar-title">
+          <h3>More Projects</h3>
+          <span class="work-count num-tabular" id="workCount">4 projects</span>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="embedded" aria-pressed="false">Embedded</button>
+          <button type="button" class="filter-btn" data-filter="creator" aria-pressed="false">Creator Tools</button>
+          <button type="button" class="filter-btn" data-filter="security" aria-pressed="false">Security</button>
+        </div>
+      </div>
+
+      <div class="interactive-split" id="interactiveSplit">
+        <!-- Project 2: Tenda F6 Custom Firmware Lab -->
+        <article class="project-panel glow-surface reveal" data-category="embedded">
+          <div>
+            <div class="panel-head">
+              <h4 translate="no">Tenda F6 Custom Firmware</h4>
+              <div class="panel-head-actions">
+                <button type="button" class="deep-dive-btn" data-case="tendaf6">Deep Dive</button>
+                <a class="panel-link" href="https://github.com/ruhul-amin-xxl/customwifi-tenda-f6" target="_blank" rel="noopener" aria-label="Open Tenda F6 firmware on GitHub">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+            <p class="panel-copy">Modern web UI, night mode, and DNS controls engineered to fit inside a tight 1&nbsp;MB SPI flash chip on commodity router hardware.</p>
+          </div>
+
+          <div class="router-demo night" id="routerDemo">
+            <div class="router-bar">
+              <span class="router-title">
+                <span class="router-led" aria-hidden="true"></span>
+                Tenda F6 · 1,024 KB Flash
+              </span>
+              <button type="button" class="router-toggle" id="nightToggle" aria-pressed="true">
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <span id="nightLabel">OLED Night UI: On</span>
+              </button>
+            </div>
+
+            <div class="router-telemetry">
+              <div class="rt-cell"><span>WAN Link</span><strong>UP · 98 Mbps</strong></div>
+              <div class="rt-cell"><span>SSID / Clients</span><strong>5G-LAN · 6</strong></div>
+              <div class="rt-cell"><span>RAM / CPU</span><strong>41% · 14%</strong></div>
+            </div>
+
+            <div class="flash-bar" role="group" aria-label="Interactive 1 MB SPI flash segments">
+              <button type="button" class="flash-seg seg-boot" data-seg="boot" aria-pressed="false" aria-label="Inspect Bootloader 128 KB"></button>
+              <button type="button" class="flash-seg seg-kernel" data-seg="kernel" aria-pressed="true" aria-label="Inspect Kernel 592 KB"></button>
+              <button type="button" class="flash-seg seg-ui" data-seg="ui" aria-pressed="false" aria-label="Inspect Web UI 164 KB"></button>
+              <button type="button" class="flash-seg seg-dns" data-seg="dns" aria-pressed="false" aria-label="Inspect DNS Controls 140 KB"></button>
+            </div>
+
+            <div class="flash-legend num-tabular">
+              <button type="button" class="flash-chip" data-seg="boot" aria-pressed="false"><i class="swatch-boot"></i>Boot 128 KB</button>
+              <button type="button" class="flash-chip" data-seg="kernel" aria-pressed="true"><i class="swatch-kernel"></i>Kernel 592 KB</button>
+              <button type="button" class="flash-chip" data-seg="ui" aria-pressed="false"><i class="swatch-ui"></i>Web UI 164 KB</button>
+              <button type="button" class="flash-chip" data-seg="dns" aria-pressed="false"><i class="swatch-dns"></i>DNS 140 KB</button>
+            </div>
+
+            <div class="flash-inspector" id="flashInspector" aria-live="polite">
+              <code>0x020000–0x0B3FFF</code> · <strong>LZMA RTOS Kernel</strong> — Stripped IPv4/NAT stack, Wi-Fi driver, and minimal socket layer.
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: SceneForge Procedural Motion Timeline Lab -->
+        <article class="project-panel glow-surface reveal" data-category="creator">
+          <div>
+            <div class="panel-head">
+              <h4 translate="no">SceneForge</h4>
+              <div class="panel-head-actions">
+                <button type="button" class="deep-dive-btn" data-case="sceneforge">Deep Dive</button>
+                <a class="panel-link" href="https://github.com/ruhul-amin-xxl/sceneforge" target="_blank" rel="noopener" aria-label="Open SceneForge on GitHub">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+            <p class="panel-copy">An explainer-video engine that turns structured scripts into animated scenes for creators who publish daily.</p>
+          </div>
+
+          <div class="sceneforge-demo">
+            <div class="beat-tabs" role="group" aria-label="Preview SceneForge timeline beats">
+              <button type="button" class="beat-btn" data-beat="hook" aria-pressed="true">01 Hook</button>
+              <button type="button" class="beat-btn" data-beat="diagram" aria-pressed="false">02 Diagram</button>
+              <button type="button" class="beat-btn" data-beat="outro" aria-pressed="false">03 Outro</button>
+            </div>
+
+            <div class="sf-viewport">
+              <svg id="sfStageSvg" viewBox="0 0 320 180" aria-label="SceneForge procedural animation preview"></svg>
+            </div>
+
+            <div class="sf-controls">
+              <button type="button" class="sf-play-btn" id="sfPlayBtn" aria-label="Pause timeline playback" aria-pressed="true">
+                <svg class="icon icon-sm" id="sfPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </button>
+              <div class="sf-scrubber" id="sfScrubber" role="slider" tabindex="0" aria-label="SceneForge timeline scrubber" aria-valuemin="0" aria-valuemax="24" aria-valuenow="2">
+                <div class="sf-scrubber-fill" id="sfScrubFill"></div>
+              </div>
+              <span class="sf-timecode num-tabular" id="sfTimecode">00:02 / 00:24</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Remaining Project Rows -->
+      <div class="work-rows">
+        <div class="work-row reveal" data-category="creator">
+          <div class="work-row-main">
+            <h4 translate="no">pexels-video-downloader</h4>
+            <p>Streamlined stock footage downloader for Pexels — removes multi-step friction so editors pull source clips directly.</p>
+            <ul class="spec-row spec-row-compact">
+              <li>Web Tool</li>
+              <li>API</li>
+              <li>Open Source</li>
+            </ul>
+          </div>
+          <div class="work-row-actions">
+            <button type="button" class="deep-dive-btn" data-case="pexels">Deep Dive</button>
+            <a class="panel-link" href="https://github.com/ruhul-amin-xxl/pexels-video-downloader" target="_blank" rel="noopener" aria-label="Open pexels-video-downloader on GitHub">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="work-row reveal" data-category="security">
+          <div class="work-row-main">
+            <h4 translate="no">Wifi_Hack</h4>
+            <p>WPS security auditing tool built to uncover weak router PIN configurations on networks you own before an attacker does.</p>
+            <ul class="spec-row spec-row-compact">
+              <li>Security</li>
+              <li>Wi-Fi</li>
+              <li>Pentesting</li>
+            </ul>
+          </div>
+          <div class="work-row-actions">
+            <button type="button" class="deep-dive-btn" data-case="wifihack">Deep Dive</button>
+            <a class="panel-link" href="https://github.com/ruhul-amin-xxl/Wifi_Hack" target="_blank" rel="noopener" aria-label="Open Wifi_Hack on GitHub">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ABOUT & ENGINEERING STACK -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <h2>About</h2>
+        <p>Systems curiosity paired with fast full-stack execution.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-body reveal">
+          <p class="about-lead">I’m a 20-year-old developer from Bangladesh who’d rather <strong>understand the system</strong> than just use it.</p>
+          <p>That means running GNU/Linux as a daily driver, exploring DNS and network defence from first principles, and writing custom firmware for hardware most people throw away. On the web side, I build full-stack applications with the same discipline: lean payloads, responsive controls, zero clutter.</p>
+          <p>Open to engineering collaborations and open-source contributions — if it’s technically sharp and ships to real users, I’m interested.</p>
+        </div>
+
+        <ul class="stack-ledger reveal">
+          <li><strong>Systems</strong><span>Go · GNU/Linux · DNS</span></li>
+          <li><strong>Security</strong><span>Network defence · pentesting</span></li>
+          <li><strong>Embedded</strong><span>Router firmware · 1&nbsp;MB flash</span></li>
+          <li><strong>Web</strong><span>Full-stack · APIs · UI craft</span></li>
+          <li><strong>Creator Tech</strong><span>Video engines · automation</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. OPEN SOURCE LEDGER -->
+  <section id="opensource" class="oss-section">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <h2>Open Source</h2>
+        <p>Contributions merged into production security tools used worldwide.</p>
+      </div>
+
+      <div class="oss-layout">
+        <article class="oss-primary glow-surface reveal">
+          <div>
+            <div class="oss-pr-head">
+              <a class="pr-link num-tabular" href="https://github.com/sqlmapproject/sqlmap/pull/6209" target="_blank" rel="noopener">
+                #6209
+                <svg class="icon icon-lg icon-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </a>
+              <span class="status-badge">Merged Upstream</span>
+            </div>
+            <h3><span translate="no">sqlmap</span> Listed Contributor</h3>
+            <p>Pull request merged into <span translate="no">sqlmap</span>, the industry-standard automated SQL injection and database takeover tool.</p>
+          </div>
+
+          <div>
+            <div class="pr-actions">
+              <button type="button" class="pr-toggle-btn" id="prToggle" aria-expanded="false" aria-controls="prDetails">
+                Inspect Contribution Metadata
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <a class="pr-toggle-btn no-underline" href="https://github.com/sqlmapproject/sqlmap/pull/6209" target="_blank" rel="noopener">
+                View PR on GitHub
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+            <div id="prDetails" class="pr-diff" hidden>
+              <span class="diff-meta">commit upstream · sqlmapproject/sqlmap#6209</span>
+              <span class="diff-meta">Author: Ruhul Amin Bokshi &lt;ruhul-amin-xxl&gt;</span>
+              <span class="diff-add">+ Status: MERGED into master</span>
+              <span class="diff-add">+ Attribution: Listed in upstream contributor log</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="oss-secondary">
+          <article class="oss-item reveal">
+            <p class="metric num-tabular">
+              4
+              <svg class="icon icon-md icon-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </p>
+            <h3>GitHub Achievement Badges</h3>
+            <p>Pull Shark, Quickdraw, Pair Extraordinaire, and Galaxy Brain — earned through merged code and reviews.</p>
+          </article>
+
+          <article class="oss-item reveal">
+            <p class="metric num-tabular" id="publicRepoMetric">25+</p>
+            <h3>Public Repositories</h3>
+            <p>Security utilities, embedded firmware, media downloaders, and systems experiments maintained in the open.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CONTACT -->
+  <section id="contact" class="contact-section">
+    <div class="wrap reveal">
+      <h2>Let’s build something <em>fast.</em></h2>
+      <p class="contact-lede">Have a systems project, an open-source collaboration, or want to talk GNU/Linux and networking? Reach out directly.</p>
+
+      <div class="contact-actions">
+        <a class="btn btn-solid" href="mailto:bokshiruhulamin@gmail.com">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          bokshiruhulamin@gmail.com
+        </a>
+        <button type="button" class="btn btn-ghost" id="copyEmailBtn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy Email
+        </button>
+        <span class="copy-feedback" id="copyFeedback" aria-live="polite"></span>
+      </div>
+
+      <ul class="social-list">
+        <li><a href="https://github.com/ruhul-amin-xxl" target="_blank" rel="noopener">GitHub <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
+        <li><a href="https://www.instagram.com/ruhuillaaah_/" target="_blank" rel="noopener">Instagram <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
+        <li><a href="https://www.threads.com/@ruhuillaaah_" target="_blank" rel="noopener">Threads <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
+        <li><a href="https://t.me/Catisbusy" target="_blank" rel="noopener">Telegram <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Ruhul Amin Bokshi · Bangladesh</span>
+    <span class="foot-status">
+      <span class="status-dot" aria-hidden="true"></span>
+      GNU/Linux · Zero-Dependency Build
+    </span>
+    <a class="foot-top" href="#top" id="backToTopBtn">Back to top ↑</a>
+  </div>
+</footer>
+
+<!-- OVERLAY BACKDROP -->
+<div class="backdrop" id="overlayBackdrop" aria-hidden="true"></div>
+
+<!-- CASE STUDY SLIDE-OVER DRAWER -->
+<aside class="case-drawer" id="caseDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <span class="status-badge" id="drawerTag">Architecture</span>
+      <h3 id="drawerTitle">Project Deep Dive</h3>
+    </div>
+    <button type="button" class="icon-close" id="drawerCloseBtn" aria-label="Close project deep dive">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="drawer-section">
+    <h4>Engineering Problem &amp; Constraints</h4>
+    <p id="drawerProblem"></p>
+  </div>
+
+  <div class="drawer-section">
+    <h4>System Architecture</h4>
+    <div class="drawer-diagram" id="drawerDiagram"></div>
+  </div>
+
+  <div class="drawer-section">
+    <h4>Key Decisions &amp; Performance</h4>
+    <ul id="drawerDecisions"></ul>
+  </div>
+
+  <div class="drawer-section">
+    <h4>Quick Start</h4>
+    <div class="drawer-code">
+      <div class="drawer-code-head">
+        <span>shell</span>
+        <button type="button" id="drawerCopyBtn" class="drawer-copy-btn">Copy</button>
+      </div>
+      <pre id="drawerSnippet"></pre>
+    </div>
+  </div>
+
+  <div class="drawer-section">
+    <a class="btn btn-solid btn-full" id="drawerRepoLink" href="https://github.com/ruhul-amin-xxl" target="_blank" rel="noopener">
+      Open Repository on GitHub
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+    </a>
+  </div>
+</aside>
+
+<!-- COMMAND PALETTE MODAL -->
+<div class="modal-shell" id="cmdModal" role="dialog" aria-modal="true" aria-label="Command palette" aria-hidden="true">
+  <div class="palette-box">
+    <div class="palette-input-wrap">
+      <svg class="icon icon-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <label for="cmdInput" class="sr-only">Search commands</label>
+      <input id="cmdInput" class="palette-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command or jump to a section…">
+      <button type="button" class="icon-close icon-close-sm" id="cmdCloseBtn" aria-label="Close command palette">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <ul class="palette-list" id="cmdList" role="listbox"></ul>
+  </div>
+</div>
+
+<!-- INTERACTIVE TERMINAL MODAL -->
+<div class="modal-shell" id="termModal" role="dialog" aria-modal="true" aria-label="Interactive shell terminal" aria-hidden="true">
+  <div class="term-box">
+    <div class="term-head">
+      <span>ruhul@linux:~ — bash</span>
+      <button type="button" class="icon-close icon-close-xs" id="termCloseBtn" aria-label="Close terminal">
+        <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="term-output" id="termOutput" aria-live="polite"></div>
+    <form class="term-prompt-row" id="termForm">
+      <label for="termInput">ruhul@linux:~$</label>
+      <input id="termInput" class="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type 'help', 'dig adobe.com', or 'ls'…">
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
 </html>
